@@ -1,10 +1,17 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import "./Components/TodoItem";
 import TodoItem from "./Components/TodoItem";
 import TodoForm from "./Components/TodoForm";
 
 const App = () => {
-  const [todos, setTodos] = useState([]);
+  const [todos, setTodos] = useState(() => {
+    const saved = localStorage.getItem("todos");
+    return saved ? JSON.parse(saved) : [];
+  });
+
+  useEffect(() => {
+    localStorage.setItem("todos", JSON.stringify(todos));
+  }, [todos]);
   const toDoDel = (value) => {
     setTodos(todos.filter((x) => x.id !== value));
   };
